@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Text;
 using System.Text.Json;
+using System.Globalization;
 
 namespace YMH219_Translator
 {
@@ -28,9 +29,41 @@ namespace YMH219_Translator
             if (kok.GetProperty("responseStatus").ToString() != "200")
                 throw new InvalidOperationException("Servis çeviriyi yapamadı.");
 
-            string sonuc = kok.GetProperty("responseData")
-                              .GetProperty("translatedText")
-                              .GetString() ?? "";
+            string sonuc = "";
+            double enIyiPuan = -1;
+
+            if (kok.TryGetProperty("matches", out JsonElement eslesmeler)
+                && eslesmeler.ValueKind == JsonValueKind.Array)
+            {
+                foreach (JsonElement e in eslesmeler.EnumerateArray())
+                {
+                    double puan = 0;
+                    if (e.TryGetProperty("match", out JsonElement m))
+                    {
+                        if (m.ValueKind == JsonValueKind.Number)
+                            puan = m.GetDouble();
+                        else
+                            double.TryParse(m.GetString(), NumberStyles.Any,
+                                            CultureInfo.InvariantCulture, out puan);
+                    }
+
+                    string? ceviri = e.TryGetProperty("translation", out JsonElement t)
+                                     ? t.GetString() : null;
+
+                    if (!string.IsNullOrEmpty(ceviri) && puan > enIyiPuan)
+                    {
+                        enIyiPuan = puan;
+                        sonuc = ceviri;
+                    }
+                }
+            }
+
+            if (sonuc == "")
+            {
+                sonuc = kok.GetProperty("responseData")
+                           .GetProperty("translatedText")
+                           .GetString() ?? "";
+            }
 
             return WebUtility.HtmlDecode(sonuc);
         }
