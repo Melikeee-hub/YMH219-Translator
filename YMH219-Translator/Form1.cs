@@ -43,7 +43,20 @@ namespace YMH219_Translator
 
             lblDurum.Text = "";
             lblDurum.SetBounds(20, 345, 460, 50);
+            // Renkler ve yazı tipleri
+            BackColor = Color.FromArgb(230, 240, 250);   // açık mavi arka plan
+            Font = new Font("Segoe UI", 11);
 
+            btnCevir.BackColor = Color.FromArgb(0, 120, 215);  // mavi buton
+            btnCevir.ForeColor = Color.White;
+            btnCevir.FlatStyle = FlatStyle.Flat;
+            btnCevir.FlatAppearance.BorderSize = 0;
+            btnCevir.Cursor = Cursors.Hand;
+
+            txtMetin.BackColor = Color.White;
+            txtSonuc.BackColor = Color.FromArgb(255, 250, 225); // açık sarı sonuç kutusu
+
+            lblDurum.ForeColor = Color.FromArgb(30, 90, 60);    // koyu yeşil durum yazısı
             Controls.AddRange(new Control[]
             {
                 cmbKaynak, cmbHedef, txtMetin, btnCevir, txtSonuc, lblDurum
