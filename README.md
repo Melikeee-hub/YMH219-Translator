@@ -14,10 +14,9 @@ C# Windows Forms kullanılarak geliştirilmiş, MyMemory API tabanlı çok dilli
 
 ## Kullanım
 1. Projeyi Visual Studio ile açın ve çalıştırın.
-2. Kaynak ve hedef dili seçip çevrilecek metni girin.
-3. **Çevir** butonuna basarak çeviri sonucunu ve durum bilgisini görüntüleyin.
-4. İnternet bağlantısı olmadığında ekranda çıkan hata mesajını kontrol edin.
-
+2. Üstteki açılır listelerden kaynak ve hedef dili seçip metin kutusuna çevrilecek ifadeyi yazın.
+3. **Çevir** butonuna tıklayarak çeviri sonucunu alttaki kutuda, işlem durumunu ise en alttaki bilgi satırında görüntüleyin.
+4. İnternet bağlantısı olmadığında veya metin sınırı aşıldığında ekranda beliren uyarı mesajını inceleyin.
 ## Ekran Görüntüleri
 
 ### 1. Başarılı Çeviri Ekranı
